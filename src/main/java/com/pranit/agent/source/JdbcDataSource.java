@@ -1,7 +1,6 @@
 package com.pranit.agent.source;
 
-import com.pranit.agent.config.PipelineProperties;
-import com.pranit.agent.exception.DataSourceException;
+import com.pranit.agent.config.AgentProperties;
 import com.pranit.agent.model.Item;
 import org.jspecify.annotations.Nullable;
 
@@ -15,6 +14,9 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Properties;
 
+/**
+ * Read-only JDBC {@link DataSource} restricting queries to a single {@code SELECT} statement.
+ */
 public final class JdbcDataSource implements DataSource<Item> {
 
     private static final String QUERY_MARKER = "?query=";
@@ -25,32 +27,35 @@ public final class JdbcDataSource implements DataSource<Item> {
     private final @Nullable String password;
     private final int maxRows;
 
-    public JdbcDataSource(String url, String sql, @Nullable String username,
-                          @Nullable String password, int maxRows) {
+    public JdbcDataSource(String url, String sql, @Nullable String username, @Nullable String password, int maxRows) {
         this.url = Objects.requireNonNull(url);
-        this.sql = requireReadOnly(Objects.requireNonNull(sql));
+        this.sql = requireReadOnly(sql);
         this.username = username;
         this.password = password;
         this.maxRows = maxRows;
     }
 
-    /**
-     * locator example: mysql://localhost/mydb?query=SELECT * FROM tickets
-     */
-    public static JdbcDataSource fromLocator(String locator, PipelineProperties props) {
-        int idx = locator.indexOf(QUERY_MARKER);
-        if (idx < 0) throw new DataSourceException("JDBC source must look like jdbc:<url>?query=<SELECT ...>");
-        return new JdbcDataSource("jdbc:" + locator.substring(0, idx),
-                locator.substring(idx + QUERY_MARKER.length()).strip(),
-                props.jdbcUsername(), props.jdbcPassword(), props.maxRows());
-    }
-
     private static String requireReadOnly(String sql) {
         String normalized = sql.strip().toLowerCase(Locale.ROOT);
         if (!normalized.startsWith("select") || normalized.contains(";")) {
-            throw new DataSourceException("Only a single SELECT statement is allowed");
+            throw new LoadException("Only a single SELECT statement is allowed");
         }
         return sql.strip();
+    }
+
+    /**
+     * Creates a {@link JdbcDataSource} from a locator shaped like {@code <url>?query=SELECT ...}.
+     */
+    public static JdbcDataSource fromLocator(String locator, AgentProperties.DataSourceSettings settings) {
+        int idx = locator.indexOf(QUERY_MARKER);
+        if (idx < 0) throw new LoadException("JDBC source must look like jdbc:<url>?query=<SELECT ...>");
+        return new JdbcDataSource(
+                "jdbc:" + locator.substring(0, idx),
+                locator.substring(idx + QUERY_MARKER.length()).strip(),
+                settings.jdbc().username(),
+                settings.jdbc().password(),
+                settings.maxRows()
+        );
     }
 
     @Override
@@ -58,7 +63,6 @@ public final class JdbcDataSource implements DataSource<Item> {
         Properties credentials = new Properties();
         if (username != null) credentials.setProperty("user", username);
         if (password != null) credentials.setProperty("password", password);
-
         try (var connection = DriverManager.getConnection(url, credentials);
              var statement = connection.createStatement()) {
             connection.setReadOnly(true);
@@ -66,20 +70,22 @@ public final class JdbcDataSource implements DataSource<Item> {
             try (var rs = statement.executeQuery(sql)) {
                 var meta = rs.getMetaData();
                 List<Item> items = new ArrayList<>();
-                int index = 0;
+                int index = 1;
                 while (rs.next()) {
-                    Map<String, Object> fields = new LinkedHashMap<>();
+                    Map<String, @Nullable Object> fields = new LinkedHashMap<>();
                     for (int col = 1; col <= meta.getColumnCount(); col++) {
                         fields.put(meta.getColumnLabel(col), rs.getObject(col));
                     }
                     Object id = fields.get("id");
-                    items.add(new Item(id != null ? id.toString() : String.valueOf(index), fields));
-                    index++;
+                    items.add(Item.builder()
+                            .id(id != null ? id.toString() : String.valueOf(index++))
+                            .fields(fields)
+                            .build());
                 }
                 return List.copyOf(items);
             }
         } catch (SQLException e) {
-            throw new DataSourceException("JDBC load failed: " + e.getMessage(), e);
+            throw new LoadException("JDBC load failed: " + e.getMessage(), e);
         }
     }
 

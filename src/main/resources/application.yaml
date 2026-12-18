@@ -3,7 +3,7 @@ spring:
     name: spring-ai-agent
   output:
     ansi:
-      enabled:
+      enabled: DETECT
   main:
     banner-mode: off
     web-application-type: none
@@ -13,9 +13,35 @@ spring:
       base-url: ${CHAT_BASE_URL:https://integrate.api.nvidia.com/v1}
       chat:
         model: ${CHAT_MODEL:nvidia/nemotron-3.5-lightning-30b-a3b}
+
+agent:
+  execution-mode: STAGED          # STAGED | SIMULTANEOUS
+  data-source:
+    spec: ${AGENT_DATA_SOURCE:classpath:data/talks.json}
+    max-rows: 1000
+    jdbc:
+      username: ${DB_USER:}
+      password: ${DB_PASS:}
+  concurrency:
+    branch-timeout: 30s
+    min-successful-branches: 0    # 0 = require all reviewers; >0 = SelectionPolicy.atLeast(k)
+  hitl:
+    enabled: false
+    score-threshold: 6.0
+  checkpoint:
+    type: FILE                    # FILE | MEMORY | NONE
+    dir: .checkpoints
+  reviewers:
+    - name: completeness
+      question: "Are all important fields and evidence present to answer the question?"
+    - name: quality
+      question: "Is the content clear, accurate, and aligned with the user's goal?"
+    - name: risk
+      question: "Are there risks, gaps, contradictions, or suspicious patterns in the data?"
+
 logging:
   level:
     root: WARN
-    committee: INFO
+    com.pranit.agent: INFO
   pattern:
     console: "%msg%n"
