@@ -1,7 +1,12 @@
 package com.pranit.agent.model;
 
-import lombok.Builder;
+import org.jspecify.annotations.Nullable;
 
-@Builder
-public record Review(int score, String strength, String concern) {
+public record Review(@Nullable String role, int score, @Nullable String comment) {
+
+    public Review {
+        role = (role == null || role.isBlank()) ? "unknown" : role;
+        comment = comment == null ? "" : comment;
+        score = Math.clamp(score, 1, 10);
+    }
 }
