@@ -1,0 +1,394 @@
+[
+  {
+    "title": "Testing Spring Boot 4 apps with Testcontainers",
+    "description": "Real databases in every test, without slow builds. The setup we use across twelve services.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Keynote: Spring Boot 4 in production",
+    "description": "What a year of running Spring Boot 4 at Northwind taught us, and what we would do differently.",
+    "level": "INTERMEDIATE",
+    "format": "KEYNOTE",
+    "track": "SPRING"
+  },
+  {
+    "title": "Garbage collectors explained with one app",
+    "description": "One app, four collectors, and the graphs that show when each one wins.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "JAVA"
+  },
+  {
+    "title": "Virtual threads, two years later",
+    "description": "What changed after moving 40 endpoints off a thread pool, and the two places it got slower.",
+    "level": "ADVANCED",
+    "format": "TALK",
+    "track": "JAVA"
+  },
+  {
+    "title": "Structured output with Spring AI",
+    "description": "Turn model answers into Java records you can trust, and handle the times the model says no.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "AI"
+  },
+  {
+    "title": "Build your first agent with Spring AI",
+    "description": "Tools, memory, and structured output. You leave with an agent that answers questions about your own data.",
+    "level": "INTERMEDIATE",
+    "format": "WORKSHOP",
+    "track": "AI"
+  },
+  {
+    "title": "What's actually new in Spring Boot 4",
+    "description": "Modular starters, API versioning, null safety, and the small changes that break your build.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Hands-on Spring Boot 4: from start.spring.io to production",
+    "description": "A full day of building one app, step by step, with every Spring Boot 4 feature you need on the job.",
+    "level": "BEGINNER",
+    "format": "WORKSHOP",
+    "track": "SPRING"
+  },
+  {
+    "title": "Exposing your Spring app as an MCP server",
+    "description": "Let AI assistants call your existing services, safely, with a few annotations.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "AI"
+  },
+  {
+    "title": "Retrieval-augmented generation without the hype",
+    "description": "A plain walk through RAG with Spring AI and Postgres. No vector database required.",
+    "level": "BEGINNER",
+    "format": "TALK",
+    "track": "AI"
+  },
+  {
+    "title": "Pattern matching puzzlers",
+    "description": "Five switch expressions. Guess what they print.",
+    "level": "INTERMEDIATE",
+    "format": "LIGHTNING",
+    "track": "JAVA"
+  },
+  {
+    "title": "Records, sealed types and pattern matching in real code",
+    "description": "How a payments domain got smaller and safer with modern Java, and where it fought back.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "JAVA"
+  },
+  {
+    "title": "Observability in Spring Boot 4 with Micrometer",
+    "description": "Traces, metrics, and logs that line up, so you find the slow request before your users do.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Prompt injection for Java developers",
+    "description": "How attackers talk to your model through your users, and the checks that stop them.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "AI"
+  },
+  {
+    "title": "Testing code that calls an LLM",
+    "description": "Fakes, recorded answers, and evaluations. How to keep a test suite fast when the model is slow.",
+    "level": "ADVANCED",
+    "format": "TALK",
+    "track": "AI"
+  },
+  {
+    "title": "Declarative HTTP clients in Spring Boot 4",
+    "description": "HTTP interface clients from first call to retries, timeouts, and tests.",
+    "level": "BEGINNER",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Migrating to Spring Security 7",
+    "description": "The deprecations, the new defaults, and a checklist that got four apps upgraded in a week.",
+    "level": "ADVANCED",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Modular monoliths with Spring Modulith",
+    "description": "Keep one deployable, get clear boundaries, and let the tests tell you when a module leaks.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Native images: startup versus throughput",
+    "description": "Real numbers from three services, and why the fastest start was not the best choice.",
+    "level": "ADVANCED",
+    "format": "TALK",
+    "track": "JAVA"
+  },
+  {
+    "title": "Java performance lab: profiling with JFR",
+    "description": "Bring a laptop and a slow app. We record, read, and fix real flight recordings together.",
+    "level": "ADVANCED",
+    "format": "WORKSHOP",
+    "track": "JAVA"
+  },
+  {
+    "title": "Four lightning talks: JDK 25 features you missed",
+    "description": "Four speakers, ten minutes each, one JDK feature each.",
+    "level": "BEGINNER",
+    "format": "LIGHTNING",
+    "track": "JAVA"
+  },
+  {
+    "title": "Spring Data JDBC without the magic",
+    "description": "Aggregates, records, and SQL you can read. What you give up when you leave JPA, and what you get back.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Closing keynote: the next ten years of Java at work",
+    "description": "What the teams at this conference will build next, and the skills that will matter.",
+    "level": "INTERMEDIATE",
+    "format": "KEYNOTE",
+    "track": "JAVA"
+  },
+  {
+    "title": "The Java module system, for people who avoided it",
+    "description": "Why our oldest service finally got a module-info.java, and what broke on the way.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "JAVA"
+  },
+  {
+    "title": "Evaluating RAG answers in CI",
+    "description": "A test suite that scores answers on every pull request, and the day it caught a bad prompt.",
+    "level": "ADVANCED",
+    "format": "TALK",
+    "track": "AI"
+  },
+  {
+    "title": "Kotlin for Java teams",
+    "description": "A gentle first look at Kotlin for teams that live in Java.",
+    "level": "BEGINNER",
+    "format": "TALK",
+    "track": "JAVA"
+  },
+  {
+    "title": "Event sourcing with Spring Data JDBC",
+    "description": "Store every change as an event with nothing but Postgres and Spring Data JDBC.",
+    "level": "ADVANCED",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Fundamentals of Software Engineering in the age of AI",
+    "description": "AI can help us write code faster. Building software that lasts still takes engineering judgment. Join Nate Schutta and Dan Vega, co-authors of Fundamentals of Software Engineering, for a practical look at the skills that matter as our tools evolve: clear design, useful tests, maintainable systems, and thoughtful trade-offs. Explore where AI can help, how to evaluate its output, and why understanding the fundamentals makes us better collaborators with both people and machines.",
+    "level": "BEGINNER",
+    "format": "KEYNOTE",
+    "track": "AI"
+  },
+  {
+    "title": "Null safety you can compile: JSpecify in Spring Boot 4",
+    "description": "Mark packages @NullMarked, add NullAway to the build, and let the compiler find the null bugs before your users do.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Patching and Security in the AI Era",
+    "description": "AI coding assistants can speed up development while quietly introducing outdated dependencies and insecure container images. Explore the security risks of generated code, the importance of checking software support lifecycles, and practical approaches to keeping applications patched. This fictional VegaCon session is inspired by Chris DeMars's RedMonk conversation about AI-assisted development and software security.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "AI"
+  },
+  {
+    "title": "Spring AI tool calling with the services you already have",
+    "description": "Let a model call your existing Spring beans, safely, and see what it asks for.",
+    "level": "BEGINNER",
+    "format": "TALK",
+    "track": "AI"
+  },
+  {
+    "title": "API versioning in Spring Framework 7",
+    "description": "Version by header or by path, keep old mobile apps working, and tell clients when an old version goes away.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Profiling Java apps without guessing",
+    "description": "Async-profiler, JFR, and a checklist for finding the slow part on the first try.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "JAVA"
+  },
+  {
+    "title": "Guardrails for LLM features in Java",
+    "description": "Input checks, output checks, and the logs you need when a model says something it shouldn't.",
+    "level": "ADVANCED",
+    "format": "TALK",
+    "track": "AI"
+  },
+  {
+    "title": "Testing Spring Boot 4 apps with MockMvcTester",
+    "description": "AssertJ-style web tests that read like the page you're checking, from status codes to JSON paths.",
+    "level": "BEGINNER",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Java 27 for busy developers",
+    "description": "The JDK 27 features worth knowing, and which ones you can ignore for now.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "JAVA"
+  },
+  {
+    "title": "Lightning talks: tools we can't work without",
+    "description": "Five speakers, ten minutes each, one tool each.",
+    "level": "BEGINNER",
+    "format": "LIGHTNING",
+    "track": "JAVA"
+  },
+  {
+    "title": "Securing a Spring Boot 4 app, one rule at a time",
+    "description": "Start with everything locked, open up the public pages, and give each role only what it needs.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Data-oriented programming in Java",
+    "description": "Records, sealed interfaces, and pattern matching as a way to design, not just syntax.",
+    "level": "ADVANCED",
+    "format": "TALK",
+    "track": "JAVA"
+  },
+  {
+    "title": "Choosing an embedding model for RAG",
+    "description": "Three models, one support dataset, and the numbers that decided it.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "AI"
+  },
+  {
+    "title": "Docker Compose and Testcontainers for local development",
+    "description": "One compose.yaml for your laptop, Testcontainers for your tests, and no more \"works on my machine\".",
+    "level": "BEGINNER",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Virtual threads and your connection pool",
+    "description": "Why ten thousand virtual threads still wait on ten database connections, and what to do about it.",
+    "level": "ADVANCED",
+    "format": "TALK",
+    "track": "JAVA"
+  },
+  {
+    "title": "Evaluating AI agents with Spring AI",
+    "description": "Test an agent the way you test a service: fixed inputs, scored outputs, and a CI job that catches regressions.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "AI"
+  },
+  {
+    "title": "Refactoring the ROI of Software: Continuous Modernization with Tanzu Platform",
+    "description": "Keeping Spring applications current should be an everyday engineering practice. DaShaun Carter shares lessons from teams replacing infrequent, risky upgrades with continuous modernization. Explore how Application Advisor and Tanzu Platform help teams understand aging dependencies, automate upgrade work, and improve security while continuing to deliver features. Leave with a practical approach to making Spring maintenance a sustainable part of your delivery process.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Bootiful Spring",
+    "description": "Join Josh Long for a tour of what modern Spring makes possible. Explore how Spring Boot 4 connects application development with data, security, APIs, observability, and AI. Discover how the pieces of the Spring ecosystem fit together to help Java teams build useful services and bring them into production. This session draws on Josh’s Bootiful Spring Boot 4 talk and the opportunities it opens for today’s Spring developers.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "How Netflix Uses Java: 2026 Edition",
+    "description": "Explore the Java platform behind Netflix, from Spring Boot services and GraphQL with DGS to gRPC and dependency upgrades across thousands of services. Paul shares lessons from adopting modern JDKs, tuning garbage collection, using virtual threads, and bringing AI capabilities into a large Java ecosystem.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "JAVA"
+  },
+  {
+    "title": "Spring AI Recipes: Practical Patterns for Building Intelligent Applications",
+    "description": "Build a practical toolkit for Spring AI applications through focused examples. Craig demonstrates ways to retain conversation context, connect models to application tools, handle structured responses, and coordinate tasks across multiple steps. Learn how these patterns fit together to make AI features easier to maintain and ready for real application needs.",
+    "level": "BEGINNER",
+    "format": "TALK",
+    "track": "AI"
+  },
+  {
+    "title": "New in Spring Security 7: MFA, OAuth2 and more",
+    "description": "Tour Spring Security 7 through practical demonstrations of multi-factor authentication and updated OAuth2 flows, including integrations for AI agents using MCP. Daniel explains the new security defaults, everyday configuration improvements, and Jackson 3 support, then shows what to consider when upgrading an application from Spring Security 6.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Enterprise Observability with Trace Context & OpenTelemetry",
+    "description": "Follow a request as it crosses gateways, services, and other parts of an enterprise application. Chris explains how W3C Trace Context and OpenTelemetry connect those separate signals into a useful view of the whole system. Learn how consistent tracing helps teams investigate production failures, identify performance bottlenecks, and understand what users experience.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "JAVA"
+  },
+  {
+    "title": "OOP vs. Data Oriented Programming: Which One to Choose?",
+    "description": "Object-oriented design and polymorphism are powerful tools, but some problems call for a different approach. Venkat works through an example where a class hierarchy becomes awkward and shows how data-oriented programming offers a clearer solution. Learn how to choose between the two styles and combine them thoughtfully in Java applications.",
+    "level": "BEGINNER",
+    "format": "TALK",
+    "track": "JAVA"
+  },
+  {
+    "title": "Weaving Spring Cloud Gateway on Loom",
+    "description": "Explore how Spring Cloud Gateway routes and filters requests, and why it was created to succeed Zuul. Spencer introduces the servlet-based gateway and its use of Java virtual threads, then compares that approach with the original WebFlux implementation. Learn the differences between the two models and how they fit into a Spring application architecture.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "SPRING"
+  },
+  {
+    "title": "Enabling High-Throughput, Low-Latency Inference for Your AI Applications",
+    "description": "Give Spring AI agents access to fast predictions without sending every decision to a large language model. Cora explores running exported ONNX models close to application data, using GemFire as an example. Learn how local inference can support scoring, forecasting, and anomaly detection, while agents call these models as tools and reserve larger models for more complex reasoning.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "AI"
+  },
+  {
+    "title": "What's New and What's Next for GraalVM",
+    "description": "Explore how GraalVM helps Java applications become fast, secure native executables. Alina walks through migration with the Preserve options, machine-learning-based performance optimizations, profiling, and developer tools. The session also looks ahead to Project Crema and Native Image Layers, examining how dynamic class loading and reusable compilation layers could change the way native applications are built.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "JAVA"
+  },
+  {
+    "title": "Deep dive into Model Context Protocol (MCP)",
+    "description": "Connect AI agents to application tools and data using the Model Context Protocol. Through Java examples, James explores MCP features, human-in-the-loop interactions, and the trade-offs between local and remote servers. Learn how hosting and scaling choices shape an MCP architecture as you move from a local experiment to a system other people can use.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "AI"
+  },
+  {
+    "title": "Writing a Kubernetes operator in Go",
+    "description": "Controllers, reconcile loops and CRDs, all in idiomatic Go. No Java required.",
+    "level": "ADVANCED",
+    "format": "TALK",
+    "track": "JAVA"
+  },
+  {
+    "title": "Some lessons from Spring",
+    "description": "Lessons from ten years of building Spring apps: what I'd keep, what I'd drop, and a few mistakes I made along the way.",
+    "level": "INTERMEDIATE",
+    "format": "TALK",
+    "track": "SPRING"
+  }
+]
